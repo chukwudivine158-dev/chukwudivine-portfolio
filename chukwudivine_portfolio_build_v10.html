@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2d2023">
+<title>Divine Chukwu Johnson — Portfolio</title>
+<style>
+:root{
+ --ink:#2d2023;--plum:#49313b;--plum2:#684653;--rose:#b77d83;--rose-light:#d9b4ad;
+ --ivory:#f4eee5;--paper:#eee4d8;--sand:#dfd1c2;--muted:#796b68;--line:rgba(65,45,47,.2);
+ --serif:Georgia,"Times New Roman",serif;--sans:Inter,Arial,sans-serif;--max:1180px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(45,32,35,.97);color:var(--ivory);backdrop-filter:blur(12px)}
+.nav{max-width:var(--max);margin:auto;padding:17px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font:26px var(--serif);letter-spacing:-1px}.brand span{color:var(--rose-light)}
+.navlinks{display:flex;gap:25px;align-items:center}.navlinks a,.availability{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#e7dcd3}
+.navlinks a:hover{color:var(--rose-light)}.nav-cta{border:1px solid rgba(244,238,229,.45);padding:10px 15px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.menu-btn{display:none;background:none;border:0;color:var(--ivory);font-size:24px}
+.wrap{max-width:var(--max);margin:auto;padding-left:28px;padding-right:28px}
+
+.hero{min-height:390px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding-top:68px;padding-bottom:75px}
+.hero>div{max-width:850px}
+.kicker,.eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--plum2)}
+h1,h2,h3,p{margin-top:0}h1{font:clamp(62px,8vw,108px)/.91 var(--serif);letter-spacing:-5px;margin:22px 0 25px;max-width:720px}
+h1 em{font-weight:400;color:var(--rose);font-style:italic}
+.hero-copy{font-size:16px;color:var(--muted);max-width:480px;line-height:1.85}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;background:var(--plum);color:var(--ivory);border:1px solid var(--plum);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--rose);border-color:var(--rose);transform:translateY(-2px)}
+.btn.outline{background:transparent;color:var(--plum)}.btn.outline:hover{color:white}
+.hero-art{min-height:420px;position:relative;display:flex;align-items:center;justify-content:center}
+.portrait-frame{width:min(100%,390px);height:470px;background:linear-gradient(145deg,#d8c5b8,#b78c88 55%,#6a4b52);position:relative;overflow:hidden}
+.portrait-frame:before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.5)}
+.portrait-frame:after{content:"D";position:absolute;right:30px;bottom:-75px;font:330px var(--serif);color:rgba(255,255,255,.22)}
+.photo-note{position:absolute;bottom:28px;left:28px;z-index:1;color:#fff;font:italic 22px var(--serif)}
+.float-note{position:absolute;right:-12px;top:54px;background:var(--ivory);padding:17px 20px;box-shadow:0 12px 35px #49313b16;font:italic 16px var(--serif);max-width:180px}
+.section{padding:105px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:48px}
+.section-head h2{font:clamp(48px,6vw,76px)/.95 var(--serif);letter-spacing:-3px;margin:12px 0 0}
+.section-intro{max-width:360px;color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px}
+.about-stamp{font:italic 25px var(--serif);color:var(--rose);max-width:260px}
+.about-copy{font:clamp(22px,2.5vw,31px)/1.5 var(--serif);max-width:700px}
+.about-copy p{margin-bottom:18px}.small-copy{font:14px/1.9 var(--sans);color:var(--muted)}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.project-card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#F7F0E7 0%,#E9DCD0 100%);border:1px solid #CBB8AA;border-radius:5px;min-height:310px;display:flex;flex-direction:column;cursor:pointer;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.project-card:nth-child(even){background:linear-gradient(145deg,#3B2A30 0%,#241C20 100%);border-color:#5A4149}
+.project-card:nth-child(even) .project-meta,.project-card:nth-child(even) .project-body p{color:#D2BDB5}
+.project-card:nth-child(even) .project-meta span:first-child,.project-card:nth-child(even) .project-foot{color:#E0AAA8}
+.project-card:nth-child(even) .project-body h3{color:#FBF3E9}
+.project-card:nth-child(even) .project-foot{border-color:#6A5156}
+.project-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#241C20,#76505A,#C58C8A,#E4C6B9);transform:scaleX(.35);transform-origin:left;transition:transform .45s ease;z-index:2}
+.project-card:after{content:"";position:absolute;width:190px;height:190px;right:-68px;bottom:-86px;border:1px solid #9B6D713D;border-radius:50%;box-shadow:0 0 0 18px #9B6D7110,0 0 0 38px #9B6D7109;pointer-events:none;transition:transform .5s ease,opacity .5s ease}
+.project-card:nth-child(even):after{border-color:#D9B4AD45;box-shadow:0 0 0 18px #D9B4AD10,0 0 0 38px #D9B4AD08}
+.project-card:hover{transform:translateY(-6px);border-color:#A77D7D;box-shadow:0 22px 48px #2B1E241F}
+.project-card:hover:before{transform:scaleX(1)}
+.project-card:hover:after{transform:scale(.88);opacity:.8}
+.project-body{position:relative;z-index:1;padding:30px 30px 25px;display:flex;flex-direction:column;flex:1;min-height:305px}
+.project-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#806A65;font-size:9px;letter-spacing:1.7px;text-transform:uppercase}
+.project-meta span:first-child{color:#684653;font-weight:700}
+.project-body h3{font:clamp(29px,3vw,39px)/1.04 var(--serif);letter-spacing:-1px;color:#30242A;margin:34px 0 13px;max-width:480px}
+.project-body p{font-size:13px;line-height:1.8;color:#71615D;margin-bottom:24px;max-width:480px}
+.project-foot{margin-top:auto;padding-top:17px;border-top:1px solid #D6C5B8;display:flex;justify-content:space-between;align-items:center;color:#684653;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.project-foot span:first-child{font-weight:700}
+.arrow{font-size:19px;transition:transform .25s ease}
+.project-card:hover .arrow{transform:translate(4px,-3px)}
+@media(max-width:800px){.project-grid{grid-template-columns:1fr;gap:15px}.project-body{padding:25px;min-height:270px}.project-body h3{margin-top:27px}}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.tool{min-height:150px;padding:25px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.12)}
+.tool small{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.tool strong{font:27px/1.1 var(--serif);font-weight:400}
+.tool p{font-size:11px;color:var(--muted);margin:10px 0 0}
+.timeline{border-top:1px solid var(--line)}.timeline-item{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:26px 0;border-bottom:1px solid var(--line)}
+.timeline-item time{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.timeline-item h3{font:28px var(--serif);margin:0 0 7px}.timeline-item p{color:var(--muted);font-size:13px;margin:0}
+.certificate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.certificate{border:1px solid var(--line);padding:25px;min-height:185px;background:rgba(255,255,255,.18);display:flex;flex-direction:column;justify-content:space-between}
+.certificate .seal{font:34px var(--serif);color:var(--rose)}.certificate h3{font:24px var(--serif);margin:15px 0 5px}.certificate p{font-size:11px;color:var(--muted);margin:0}
+.cv-panel{background:var(--plum);color:var(--ivory);padding:55px;display:flex;justify-content:space-between;align-items:center;gap:35px}
+.cv-panel h2{font:clamp(40px,5vw,62px)/1 var(--serif);margin:12px 0}.cv-panel p{color:#dfd0cb;max-width:460px;font-size:13px}
+.cv-panel .btn{background:var(--ivory);color:var(--plum);border-color:var(--ivory)}
+.contact{background:#e9ded2;padding:110px 0}
+.contact h2{font:clamp(60px,9vw,110px)/.9 var(--serif);letter-spacing:-5px;margin:18px 0 25px}
+.contact-intro{max-width:490px;color:var(--muted);font-size:14px}
+.contact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:55px}
+.contact-link{padding:25px;background:var(--plum);color:var(--ivory);border:1px solid rgba(73,49,59,.25);border-radius:14px;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,background .25s}
+.contact-link:hover{transform:translateY(-4px);background:var(--plum2)}
+.contact-link small{color:var(--rose-light)}
+.contact-link strong{font:22px var(--serif);font-weight:400}
+.contact-link a{color:var(--ivory);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:5px}
+.contact-link a:hover{color:var(--rose-light)}
+.contact-link small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:10px}
+.contact-link strong{font:clamp(18px,2vw,25px) var(--serif);font-weight:400;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#d9cbc2;padding:22px 28px;font-size:10px;letter-spacing:1px}
+.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}.hero .reveal.visible h1{animation:heroTitleIn 1s cubic-bezier(.2,.8,.2,1) both}
+.hero .reveal.visible .hero-copy{animation:fadeUp .8s .2s both}
+.hero .reveal.visible .hero-actions{animation:fadeUp .8s .35s both}
+.hero-art.visible .portrait-frame{animation:portraitIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+.hero-art.visible .float-note{animation:noteIn .9s .45s both}
+@keyframes heroTitleIn{from{opacity:0;transform:translateY(34px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes portraitIn{from{opacity:0;transform:translateY(25px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes noteIn{from{opacity:0;transform:translate(15px,12px)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(28,19,22,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.modal-card{background:var(--ivory);max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:36px;position:relative}
+.close{position:absolute;right:18px;top:15px;border:0;background:none;font-size:25px;color:var(--plum)}
+.modal-card h2{font:42px var(--serif);margin:12px 35px 10px 0}.modal-card p{color:var(--muted);font-size:14px}
+.modal-tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.pill{padding:7px 11px;background:#e7d9d0;color:var(--plum);font-size:10px;letter-spacing:.5px}
+ .intro-screen{position:fixed;inset:0;background:radial-gradient(circle at 18% 25%,#795665 0,transparent 32%),radial-gradient(circle at 82% 75%,#8a5d66 0,transparent 30%),linear-gradient(135deg,#261b20,#49313b 58%,#35242c);color:var(--ivory);z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.intro-screen.exit .intro-inner{opacity:0;transform:translateY(-18px) scale(.97);transition:opacity .45s ease,transform .55s ease}
+.intro-curtain{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(145deg,#49313b,#2b1e24);z-index:3;transition:transform 1.05s cubic-bezier(.77,0,.18,1);pointer-events:none}
+.intro-curtain-left{left:0;border-right:1px solid #d9b4ad30}
+.intro-curtain-right{right:0;border-left:1px solid #d9b4ad30}
+.intro-screen.exit .intro-curtain-left{transform:translateY(-105%)}
+.intro-screen.exit .intro-curtain-right{transform:translateY(105%)}
+.intro-screen.exit{pointer-events:none}
+.intro-screen.hide{visibility:hidden} .intro-inner{padding:25px;position:relative;z-index:4;animation:introRise 1s cubic-bezier(.2,.8,.2,1) both;transition:opacity .45s,transform .55s}.intro-small{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose-light);animation:fadeUp .8s .15s both}.intro-screen:before,.intro-screen:after{content:"";position:absolute;width:44vw;height:44vw;max-width:560px;max-height:560px;border:1px solid #d9b4ad35;border-radius:50%;animation:softDrift 9s ease-in-out infinite alternate}.intro-screen:before{left:-17vw;top:-20vw}.intro-screen:after{right:-20vw;bottom:-22vw;animation-delay:-4s}.intro-spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--rose-light);box-shadow:0 0 28px 8px #d9b4ad50;left:18%;top:28%;animation:sparkFloat 5s ease-in-out infinite}
+ .intro-name{font:clamp(43px,8vw,88px)/1.05 var(--serif);margin:26px 0 20px;letter-spacing:-2px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hello-line{font:600 clamp(13px,2vw,18px)/1 var(--sans);letter-spacing:.42em;color:var(--rose-light);min-height:1.2em}
+.name-line{font:clamp(37px,7.3vw,82px)/1.02 var(--serif);letter-spacing:-.035em;max-width:90vw;color:var(--ivory);min-height:1.05em;white-space:nowrap}
+.type-char{display:inline-block;opacity:0;transform:translateY(18px) rotateX(-45deg);animation:typeIn .48s cubic-bezier(.2,.8,.2,1) forwards}
+.type-space{display:inline-block;width:.25em}
+.intro-line{height:1px;background:linear-gradient(90deg,transparent,var(--rose-light),transparent);width:0;margin:29px auto 23px;animation:line 1.1s 1.2s forwards}
+@keyframes line{to{width:min(240px,60vw)}} .intro-sub{font:italic 17px var(--serif);color:#e5d3cb;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.intro-sub.show{opacity:1;transform:none}
+@keyframes typeIn{to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes introRise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes softDrift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(28px,-18px,0) scale(1.08)}}@keyframes sparkFloat{0%,100%{transform:translate(0,0);opacity:.45}50%{transform:translate(35px,-24px);opacity:1}}
+.admin-trigger{position:fixed;right:16px;bottom:16px;z-index:30;border:1px solid #bda9a0;background:rgba(244,238,229,.93);color:var(--plum);padding:10px 13px;font-size:9px;letter-spacing:1.2px;text-transform:uppercase}
+.admin-panel{position:fixed;inset:0;z-index:70;background:#24191df2;color:var(--ivory);display:none;overflow:auto}
+.admin-panel.open{display:block}.admin-shell{max-width:1050px;margin:auto;padding:35px 25px 70px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #ffffff30;padding-bottom:20px}
+.admin-top h2{font:38px var(--serif);margin:0}.admin-top button,.admin-btn{border:1px solid #bfa9a0;background:transparent;color:var(--ivory);padding:10px 14px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.admin-note{color:#d5c5c0;font-size:12px;max-width:760px;line-height:1.8;margin:20px 0}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0}.admin-tabs button{background:#49313b;border:1px solid #795c66;color:#fff;padding:10px 14px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.admin-tabs button.active{background:var(--rose);border-color:var(--rose)}
+.admin-content{background:#34252b;border:1px solid #755c64;padding:25px}
+.admin-content h3{font:28px var(--serif);margin:0 0 18px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.admin-form .wide{grid-column:1/-1}
+.admin-form label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#d7c7c1;display:block}
+.admin-form input,.admin-form textarea,.admin-form select{width:100%;margin-top:6px;background:#f4eee5;color:#2d2023;border:1px solid #c7b7ae;padding:11px}
+.admin-form textarea{min-height:95px;resize:vertical}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.admin-actions button{background:var(--rose);color:#fff;border:0;padding:12px 16px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.admin-actions .secondary{background:transparent;border:1px solid #bda9a0}
+.admin-list{margin-top:22px;display:grid;gap:8px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px;border:1px solid #6b535c;font-size:13px}
+.admin-row button{background:transparent;border:1px solid #bda9a0;color:#fff;padding:7px 10px;font-size:10px}
+.status{font-size:11px;color:#e4b9b2;margin-top:12px;min-height:18px}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:60px;left:0;right:0;background:var(--ink);padding:22px 28px;flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.menu-btn{display:block}.availability{display:none}.hero{grid-template-columns:1fr;gap:25px;padding-top:65px}.hero-art{min-height:360px}.portrait-frame{height:390px;width:min(82%,360px)}.float-note{right:0}.about-grid{grid-template-columns:1fr;gap:25px}.tools-grid{grid-template-columns:repeat(2,1fr)}.certificate-grid{grid-template-columns:1fr 1fr}.cv-panel{padding:35px;display:block}.cv-panel .btn{margin-top:12px}.contact-links{grid-template-columns:1fr}.contact-link{padding:22px}.section{padding:78px 0}.section-head{display:block}.section-intro{margin-top:20px}.project-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding-left:20px;padding-right:20px}.nav{padding:14px 20px}.hero{min-height:0;padding-top:60px;padding-bottom:70px}h1{letter-spacing:-3px}.timeline-item{grid-template-columns:1fr;gap:8px}.certificate-grid{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.admin-shell{padding:25px 15px}.admin-content{padding:17px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}}
+
+/* Accessible light/dark appearance switch */
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(244,238,229,.42);background:transparent;color:#f4eee5;font-size:10px;letter-spacing:.7px;white-space:nowrap}
+.theme-toggle:hover{border-color:#d9b4ad;color:#d9b4ad}
+.theme-icon{font-size:15px;line-height:1}
+body.dark-mode{
+ --ink:#f1e9e4;--plum:#2b2027;--plum2:#46313c;--rose:#d39a9d;--rose-light:#e3bfc0;
+ --ivory:#171518;--paper:#211d22;--sand:#393139;--muted:#c0b1b5;--line:rgba(232,215,220,.18);
+ background:var(--ivory);color:var(--ink)
+}
+body.dark-mode .topbar{background:rgba(23,21,24,.97);color:#f1e9e4}
+body.dark-mode .navlinks a,body.dark-mode .availability{color:#e8dce0}
+body.dark-mode .section{border-color:var(--line)}
+body.dark-mode .project-card{background:linear-gradient(145deg,#30272e 0%,#211d22 100%);border-color:#59454f;color:#f1e9e4}
+body.dark-mode .project-card:nth-child(even){background:linear-gradient(145deg,#49333f 0%,#30232c 100%);border-color:#765a67}
+body.dark-mode .project-card .project-meta,body.dark-mode .project-card .project-body p{color:#d7c6ca}
+body.dark-mode .project-card .project-meta span:first-child,body.dark-mode .project-card .project-foot{color:#e3b6b8}
+body.dark-mode .project-card .project-body h3{color:#fff7f3}
+body.dark-mode .project-card .project-foot{border-color:#765d67}
+body.dark-mode .certificate{background:#211d22;border-color:var(--line)}
+body.dark-mode .cv-panel{background:#30232c}
+body.dark-mode .contact{background:#211d22}
+body.dark-mode .contact-link{background:#49333f;border-color:#765a67;color:#fff7f3}
+body.dark-mode .contact-link:hover{background:#5a3f4b}
+body.dark-mode footer{background:#100f12;color:#d9cbd0}
+body.dark-mode .admin-trigger{background:#30232c;color:#f1e9e4;border-color:#765a67}
+body.dark-mode .navlinks{background:var(--ink)}
+@media(max-width:800px){.theme-toggle{padding:8px 9px;font-size:9px}.theme-label{display:none}}
+
+</style>
+</head>
+<body>
+<div class="intro-screen" id="intro" aria-label="Welcome">
+ <div class="intro-curtain intro-curtain-left"></div><div class="intro-curtain intro-curtain-right"></div>
+ <span class="intro-spark"></span>
+ <div class="intro-inner">
+  <div class="intro-name"><span class="hello-line" id="helloTyping">HELLO, I'M</span><span class="name-line" id="nameTyping">CHUKWU DIVINE JOHNSON</span></div>
+  <div class="intro-line"></div>
+  <div class="intro-sub" id="introSub">Curiosity. Clarity. Thoughtful work.</div>
+ </div>
+</div>
+<header class="topbar">
+ <nav class="nav">
+  <a class="brand" href="#home">Divine<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <div class="navlinks" id="navlinks">
+   <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#toolkit">Tools & Skills</a><a href="#certificates">Certificates</a>
+  </div>
+  <span class="availability">Open to opportunities</span>
+  <a class="nav-cta" href="#contact">Say hello ↗</a>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
+ </nav>
+</header>
+<main>
+<section class="hero wrap" id="home">
+ <div class="reveal">
+  <h1>Hello, I’m<br><em>Divine.</em></h1>
+  <p class="hero-copy" id="heroIntro">I’m a curious, analytical thinker who enjoys turning information into clear insights and meaningful decisions.</p>
+  <div class="hero-actions"><a class="btn" href="#projects">View my work ↗</a><a class="btn outline" href="#about">A little about me</a></div>
+ </div>
+</section>
+<section class="section" id="about"><div class="wrap">
+ <div class="section-head reveal"><div><div class="eyebrow">A little introduction</div><h2>About me.</h2></div><p class="section-intro">A little about who I am, what I care about and the way I approach my work.</p></div>
+ <div class="about-grid reveal"><div class="about-stamp">Curious mind.<br>Intentional work.</div><div class="about-copy"><p id="aboutText">I enjoy exploring problems, finding patterns and communicating what the information is telling us. I’m continually learning, building and looking for opportunities to make useful contributions.</p></div></div>
+</div></section>
+<section class="section" id="projects"><div class="wrap">
+ <div class="section-head reveal"><div><div class="eyebrow">Selected work</div><h2>Projects.</h2></div><p class="section-intro">Selected work in data analysis, business intelligence and problem-solving.</p></div>
+ <div class="project-grid" id="projectGrid"></div>
+</div></section>
+<section class="section" id="experience"><div class="wrap">
+ <div class="section-head reveal"><div><div class="eyebrow">The journey</div><h2>Experience<br>& milestones.</h2></div><p class="section-intro">Learning, projects and experiences that continue to shape my perspective.</p></div>
+ <div class="timeline" id="experienceList"></div>
+</div></section>
+<section class="section" id="toolkit"><div class="wrap">
+ <div class="section-head reveal"><div><div class="eyebrow">My toolkit</div><h2>Tools &<br>skills.</h2></div><p class="section-intro">The tools I work with and the skills I continue to develop.</p></div>
+ <div class="tools-grid" id="toolsGrid"></div>
+</div></section>
+<section class="section" id="certificates"><div class="wrap">
+ <div class="section-head reveal"><div><div class="eyebrow">Learning & growth</div><h2>Certificates.</h2></div><p class="section-intro">A record of courses, certifications and learning milestones.</p></div>
+ <div class="certificate-grid" id="certificateGrid"></div>
+</div></section>
+<section class="section" id="cv"><div class="wrap">
+ <div class="cv-panel reveal"><div><div class="eyebrow" style="color:#d9b4ad">Curriculum Vitae</div><h2 id="cvHeading">Professional background.</h2><p id="cvDescription">An overview of my professional experience, education and skills.</p></div><a class="btn" id="cvLink" href="#" target="_blank" rel="noopener" hidden>View CV ↗</a></div>
+</div></section>
+<section class="contact" id="contact"><div class="wrap">
+ <div class="eyebrow">Get in touch</div><h2>Let’s connect.</h2><p class="contact-intro">Have an opportunity, a project or simply want to connect? I’d be happy to hear from you.</p>
+ <div class="contact-links" id="contactLinks"></div>
+</div></section>
+</main>
+<footer><div class="footer-inner"><span>© <span id="year"></span> Divine Chukwu Johnson</span><span>Made with intention.</span></div></footer>
+<div class="modal" id="projectModal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close" id="modalClose" aria-label="Close">×</button><div class="eyebrow" id="modalCategory">Project</div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="eyebrow">Tools used</div><div class="modal-tools" id="modalTools"></div><div id="modalDetails" class="small-copy"></div><p id="modalLinkWrap"></p></div></div>
+<button class="admin-trigger" id="adminTrigger">Private editor ↗</button>
+<div class="admin-panel" id="adminPanel">
+ <div class="admin-shell">
+  <div class="admin-top"><h2>Website editor.</h2><button id="adminClose">Close editor ×</button></div>
+  <p class="admin-note">Edits are saved in this browser.</p>
+  <div class="admin-tabs" id="adminTabs">
+   <button class="active" data-tab="projects">Projects</button><button data-tab="tools">Tools & skills</button><button data-tab="experience">Experience</button><button data-tab="certificates">Certificates</button><button data-tab="profile">Profile & contact</button><button data-tab="cv">CV</button>
+  </div>
+  <div class="admin-content" id="adminContent"></div>
+ </div>
+</div>
+<script>
+const starterData = {
+ profile:{
+  heroIntro:"I’m a curious, analytical thinker who enjoys turning information into clear insights and meaningful decisions.",
+  aboutText:"I enjoy exploring problems, finding patterns and communicating what the information is telling us. I’m continually learning, building and looking for opportunities to make useful contributions.",
+  email:"chukwudivine158@gmail.com",linkedin:"",whatsapp:"",cvUrl:""
+ },
+ projects:[
+  {id:1,title:"Project one",category:"Data analysis",year:"Add year",summary:"Add a short introduction to this project and the question it set out to answer.",details:"Use this space to explain the business problem, objectives, approach, key findings and recommendations.",tools:["SQL","Excel","Power BI"],link:""},
+  {id:2,title:"Project two",category:"Business intelligence",year:"Add year",summary:"A second project can live here. Replace this sample with your own work.",details:"Describe the analysis, the decisions it supports and the impact or potential value.",tools:["Power BI","Excel"],link:""},
+  {id:3,title:"Project three",category:"Research",year:"Add year",summary:"Add another piece of work to build out your portfolio.",details:"Include the context, your contribution, findings and what you learned.",tools:["Python","Research"],link:""},
+  {id:4,title:"Project four",category:"Case study",year:"Add year",summary:"Your project library is expandable. Add as many projects as you need.",details:"Each project has its own detail view and a dedicated list of tools used.",tools:["SQL","Python"],link:""}
+ ],
+ tools:[
+  {name:"SQL",category:"Querying",description:"Working with data and databases."},{name:"Python",category:"Analysis",description:"Exploring and analysing data."},{name:"Power BI",category:"Visualisation",description:"Building interactive reports and dashboards."},{name:"Excel",category:"Analysis",description:"Organising, analysing and presenting data."},
+  {name:"Problem solving",category:"Thinking",description:"Breaking down questions and finding practical answers."},{name:"Communication",category:"Collaboration",description:"Explaining findings clearly."},{name:"Business understanding",category:"Business",description:"Connecting analysis to business needs."},{name:"Research",category:"Discovery",description:"Investigating questions and gathering evidence."}
+ ],
+ experience:[{id:1,date:"Add date",title:"Add experience or milestone",description:"Add a role, course, project milestone or professional achievement here."}],
+ certificates:[{id:1,title:"Add certificate",issuer:"Add issuing organisation",date:"Add date",url:""},{id:2,title:"Add certificate",issuer:"Add issuing organisation",date:"Add date",url:""}]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem("divinePortfolioData"))||structuredClone(starterData)}catch(e){data=JSON.parse(JSON.stringify(starterData))}
+if(!data.profile) data.profile={}; if(!data.profile.cvHeading) data.profile.cvHeading="Professional background."; if(!data.profile.cvDescription) data.profile.cvDescription="An overview of my professional experience, education and skills."; if(!Array.isArray(data.tools)) data.tools=[];
+data.tools=data.tools.filter(item=>String(item.name||"").trim().toLowerCase()!=="list");
+const addedSkills=[
+ {name:"Data Cleaning & Organization",category:"Data",description:"Preparing information for accurate and useful analysis."},
+ {name:"Data Analysis & Visualization",category:"Data",description:"Finding patterns and communicating insights clearly."},
+ {name:"Inventory & Stock Keeping",category:"Operations",description:"Monitoring stock levels and supporting timely restocking."},
+ {name:"Customer Service & Relationship Management",category:"Operations",description:"Responding to customer needs and supporting positive experiences."},
+ {name:"Data Entry & Documentation",category:"Operations",description:"Maintaining organized and accurate business records."},
+ {name:"Business Operations & Support",category:"Business",description:"Supporting day-to-day retail and business activities."},
+ {name:"AI-Assisted Productivity",category:"Productivity",description:"Using AI tools to support research and productivity."},
+ {name:"Communication & Problem Solving",category:"Collaboration",description:"Working through practical issues and communicating clearly."},
+ {name:"Ghostwriting",category:"Communication",description:"Writing and shaping clear written content."}
+];
+const existingSkillNames=new Set(data.tools.map(item=>String(item.name||"").trim().toLowerCase()));
+addedSkills.forEach(item=>{if(!existingSkillNames.has(item.name.toLowerCase()))data.tools.push(item)});
+if(!Array.isArray(data.experience)) data.experience=[];
+const hasExperiencePlaceholder=data.experience.some(item=>/add experience|add date/i.test(String(item.title||"")+" "+String(item.date||"")));
+const curatedExperience=[
+ {id:201,date:"2017–Present",title:"Retail Operations Assistant · Family Retail Business",description:"Support daily retail operations through customer service, product arrangement, stock keeping and accurate pricing information. Monitor available products, communicate restocking needs and maintain organized product and pricing records. Take initiative to keep day-to-day activities running smoothly."},
+ {id:202,date:"2021–Present",title:"Church Usher & Volunteer · New Life in Jesus",description:"Support church services and events by welcoming and assisting people, responding to enquiries and helping maintain an organized environment. Work with other volunteers, adapt to changing needs and contribute to smooth coordination and positive member experiences."},
+ {id:203,date:"2026–Present",title:"Data Analytics Training · Hillcity Edgetech",description:"Building practical skills in Excel, SQL, Power BI and Python, with training in data cleaning, analysis and visualization. Applying these tools through hands-on exercises and using AI-assisted tools to support research and productivity."}
+];
+if(hasExperiencePlaceholder){data.experience=curatedExperience}
+else{
+ const existingExperience=new Set(data.experience.map(item=>String(item.title||"").toLowerCase()));
+ curatedExperience.forEach(item=>{if(!existingExperience.has(item.title.toLowerCase()))data.experience.push(item)});
+}
+function save(){
+ try{
+  localStorage.setItem("divinePortfolioData",JSON.stringify(data));
+  renderAll();
+  return true;
+ }catch(error){
+  alert("Your browser could not save this change. Please open the portfolio in Chrome and allow local site storage, then try again.");
+  console.error("Portfolio save failed:",error);
+  return false;
+ }
+}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderProjects(){
+ const grid=document.getElementById("projectGrid");
+ grid.innerHTML=data.projects.map(p=>`<article class="project-card reveal" tabindex="0" role="button" aria-label="Open ${esc(p.title)}" data-id="${p.id}"><div class="project-body"><div class="project-meta"><span>${esc(p.category||"Project")}</span><span>${esc(p.year)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary||"Open this project to see the work, approach and tools used.")}</p><div class="project-foot"><span>View project</span><span class="arrow">↗</span></div></div></article>`).join("");
+ grid.querySelectorAll(".project-card").forEach(card=>{const open=()=>showProject(Number(card.dataset.id));card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
+ observeReveals();
+}
+function renderTools(){document.getElementById("toolsGrid").innerHTML=data.tools.map((t,i)=>`<div class="tool reveal"><small>${esc(t.category)}</small><div><strong>${esc(t.name)}</strong>${t.description?`<p>${esc(t.description)}</p>`:""}</div></div>`).join("");observeReveals()}
+function renderExperience(){document.getElementById("experienceList").innerHTML=data.experience.map(x=>`<div class="timeline-item reveal"><time>${esc(x.date)}</time><div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></div></div>`).join("");observeReveals()}
+function renderCertificates(){document.getElementById("certificateGrid").innerHTML=data.certificates.map(c=>`<article class="certificate reveal"><div class="seal">✳</div><div><h3>${esc(c.title)}</h3><p>${esc(c.issuer)} · ${esc(c.date)} ${c.url?`· <a href="${esc(c.url)}" target="_blank" rel="noopener">View ↗</a>`:""}</p></div></article>`).join("");observeReveals()}
+function renderContact(){
+ const entries=[
+  ["Email","Send me an email",data.profile.email?`mailto:${data.profile.email}`:""],
+  ["LinkedIn","LinkedIn Profile",data.profile.linkedin||""],
+  ["WhatsApp","WhatsApp Number",data.profile.whatsapp?`https://wa.me/${data.profile.whatsapp.replace(/\D/g,"")}`:""]
+ ];
+ document.getElementById("contactLinks").innerHTML=entries.map(([label,linkText,url])=>`<div class="contact-link"><small>${label}</small><strong>${url?`<a href="${esc(url)}" ${label==="LinkedIn"||label==="WhatsApp"?'target="_blank" rel="noopener"':""}>${linkText} ↗</a>`:`<span>${label==="Email"?"Add your email in the private editor":"Add your "+label+" in the private editor"}</span>`}</strong></div>`).join("");
+}
+function renderAll(){
+ document.getElementById("heroIntro").textContent=data.profile.heroIntro;
+ document.getElementById("aboutText").textContent=data.profile.aboutText;
+ 
+ renderProjects();renderTools();renderExperience();renderCertificates();renderContact();
+ const cv=document.getElementById("cvLink");if(data.profile.cvUrl){cv.href=data.profile.cvUrl;cv.hidden=false;cv.textContent="View CV ↗";cv.onclick=null}else{cv.hidden=true;cv.removeAttribute("href");cv.onclick=null}
+}
+function showProject(id){
+ const p=data.projects.find(x=>x.id===id);if(!p)return;
+ document.getElementById("modalCategory").textContent=p.category+" · "+p.year;
+ document.getElementById("modalTitle").textContent=p.title;
+ document.getElementById("modalDescription").textContent=p.summary;
+ document.getElementById("modalTools").innerHTML=(p.tools||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join("")||'<span class="pill">Add tools used</span>';
+ document.getElementById("modalDetails").textContent=p.details;
+ document.getElementById("modalLinkWrap").innerHTML=p.link?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Open project ↗</a>`:"";
+ document.getElementById("projectModal").classList.add("open");
+}
+document.getElementById("modalClose").onclick=()=>document.getElementById("projectModal").classList.remove("open");
+document.getElementById("projectModal").addEventListener("click",e=>{if(e.target.id==="projectModal")e.currentTarget.classList.remove("open")});
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("menuBtn").onclick=()=>document.getElementById("navlinks").classList.toggle("show");
+document.querySelectorAll("#navlinks a").forEach(a=>a.onclick=()=>document.getElementById("navlinks").classList.remove("show"));
+function observeReveals(){const els=document.querySelectorAll(".reveal:not(.visible)");if(!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("visible"));return}const io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("visible");io.unobserve(en.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))}
+function typeIntroLine(element,text,startDelay,stepDelay){
+ element.innerHTML="";
+ [...text].forEach((char,index)=>{
+  const span=document.createElement("span");
+  if(char===" "){span.className="type-space";span.innerHTML="&nbsp;";}
+  else{span.className="type-char";span.textContent=char;span.style.animationDelay=(startDelay+index*stepDelay)+"ms";}
+  element.appendChild(span);
+ });
+ return startDelay+text.length*stepDelay+520;
+}
+const intro=document.getElementById("intro");
+const helloEnd=typeIntroLine(document.getElementById("helloTyping"),"HELLO, I'M",350,115);
+const nameEnd=typeIntroLine(document.getElementById("nameTyping"),"CHUKWU DIVINE JOHNSON",helloEnd+220,82);
+setTimeout(()=>document.getElementById("introSub").classList.add("show"),nameEnd+180);
+setTimeout(()=>{
+ intro.classList.add("exit");
+ document.body.classList.add("intro-done");
+ setTimeout(()=>intro.classList.add("hide"),1050);
+},nameEnd+1750);
+renderAll();
+
+const panel=document.getElementById("adminPanel"),content=document.getElementById("adminContent");
+document.getElementById("adminTrigger").onclick=()=>{panel.classList.add("open");renderAdmin("projects")};
+document.getElementById("adminClose").onclick=()=>panel.classList.remove("open");
+document.getElementById("adminTabs").addEventListener("click",e=>{if(e.target.dataset.tab){document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.toggle("active",b===e.target));renderAdmin(e.target.dataset.tab)}});
+function field(label,name,value="",type="text",wide=false){return `<label class="${wide?"wide":""}">${label}<input type="${type}" name="${name}" value="${esc(value)}"></label>`}
+function area(label,name,value="",wide=true){return `<label class="${wide?"wide":""}">${label}<textarea name="${name}">${esc(value)}</textarea></label>`}
+function formShell(title,fields,button="Save changes"){return `<h3>${title}</h3><form class="admin-form" id="editForm">${fields}</form><div class="admin-actions"><button form="editForm" type="submit">${button}</button><button type="button" class="secondary" id="resetForm">Clear form</button></div><div class="status" id="formStatus"></div>`}
+function renderAdmin(tab,editId=null){
+ document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ if(tab==="projects"){
+  const p=editId?data.projects.find(x=>x.id===editId):null;
+  content.innerHTML=formShell(p?"Edit project":"Add a project",field("Project title","title",p?.title||"")+field("Category","category",p?.category||"")+field("Year","year",p?.year||"")+field("Tools used (comma separated)","tools",(p?.tools||[]).join(","))+area("Short introduction","summary",p?.summary||"")+area("Project details / findings","details",p?.details||"")+field("Project link (optional)","link",p?.link||"","url",true),p?"Update project":"Add project");
+  document.getElementById("editForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),obj={id:p?.id||Date.now(),title:f.get("title").trim(),category:f.get("category").trim(),year:f.get("year").trim(),tools:f.get("tools").split(",").map(x=>x.trim()).filter(Boolean),summary:f.get("summary").trim(),details:f.get("details").trim(),link:f.get("link").trim()};if(!obj.title){status("Please add a project title.");return}if(p)data.projects=data.projects.map(x=>x.id===p.id?obj:x);else data.projects.push(obj);save();renderAdmin("projects");status("Project saved in this browser.")};
+  document.getElementById("resetForm").onclick=()=>renderAdmin("projects");
+  content.insertAdjacentHTML("beforeend",`<div class="admin-list">${data.projects.map(p=>`<div class="admin-row"><span>${esc(p.title)} <small>· ${esc(p.category)}</small></span><span><button data-edit="${p.id}">Edit</button> <button data-delete="${p.id}">Delete</button></span></div>`).join("")}</div>`);
+  content.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>renderAdmin("projects",Number(b.dataset.edit)));
+  content.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("Delete this project?")){data.projects=data.projects.filter(x=>x.id!==Number(b.dataset.delete));save();renderAdmin("projects")}});
+ }else if(tab==="tools"){
+  content.innerHTML=formShell("Add a tool or skill",field("Name","name")+field("Category","category")+area("Description (optional)","description"),"Add to toolkit");
+  document.getElementById("editForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get("name").trim())return status("Please add a name.");data.tools.push({name:f.get("name").trim(),category:f.get("category").trim(),description:f.get("description").trim()});save();renderAdmin("tools");status("Added to your toolkit.")};
+  document.getElementById("resetForm").onclick=()=>renderAdmin("tools");
+  content.insertAdjacentHTML("beforeend",`<div class="admin-list">${data.tools.map((t,i)=>`<div class="admin-row"><span>${esc(t.name)} <small>· ${esc(t.category)}</small></span><span><button data-edit-tool="${i}">Edit</button> <button data-delete-tool="${i}">Delete</button></span></div>`).join("")}</div>`);
+  content.querySelectorAll("[data-edit-tool]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.editTool),t=data.tools[i];const name=prompt("Tool or skill name:",t.name);if(name===null)return;const category=prompt("Category:",t.category);if(category===null)return;const description=prompt("Description:",t.description||"");if(description===null)return;data.tools[i]={name,category,description};save();renderAdmin("tools")});
+  content.querySelectorAll("[data-delete-tool]").forEach(b=>b.onclick=()=>{data.tools.splice(Number(b.dataset.deleteTool),1);save();renderAdmin("tools")});
+ }else if(tab==="experience"){
+  content.innerHTML=formShell("Add experience or milestone",field("Date / period","date")+field("Title","title")+area("Description","description"),"Add entry");
+  document.getElementById("editForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.experience.push({id:Date.now(),date:f.get("date"),title:f.get("title"),description:f.get("description")});save();renderAdmin("experience");status("Experience entry added.")};
+  document.getElementById("resetForm").onclick=()=>renderAdmin("experience");
+  content.insertAdjacentHTML("beforeend",`<div class="admin-list">${data.experience.map(x=>`<div class="admin-row"><span>${esc(x.title)}</span><span><button data-edit-exp="${x.id}">Edit</button> <button data-del-exp="${x.id}">Delete</button></span></div>`).join("")}</div>`);
+  content.querySelectorAll("[data-edit-exp]").forEach(b=>b.onclick=()=>{const x=data.experience.find(v=>v.id===Number(b.dataset.editExp));const date=prompt("Date / period:",x.date);if(date===null)return;const title=prompt("Title:",x.title);if(title===null)return;const description=prompt("Description:",x.description);if(description===null)return;Object.assign(x,{date,title,description});save();renderAdmin("experience")});
+  content.querySelectorAll("[data-del-exp]").forEach(b=>b.onclick=()=>{data.experience=data.experience.filter(x=>x.id!==Number(b.dataset.delExp));save();renderAdmin("experience")});
+ }else if(tab==="certificates"){
+  content.innerHTML=formShell("Add a certificate",field("Certificate name","title")+field("Issuing organisation","issuer")+field("Date","date")+field("Certificate link (optional)","url","", "url",true),"Add certificate");
+  document.getElementById("editForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);data.certificates.push({id:Date.now(),title:f.get("title"),issuer:f.get("issuer"),date:f.get("date"),url:f.get("url")});save();renderAdmin("certificates");status("Certificate added.")};
+  document.getElementById("resetForm").onclick=()=>renderAdmin("certificates");
+  content.insertAdjacentHTML("beforeend",`<div class="admin-list">${data.certificates.map(c=>`<div class="admin-row"><span>${esc(c.title)} <small>· ${esc(c.issuer)}</small></span><span><button data-edit-cert="${c.id}">Edit</button> <button data-del-cert="${c.id}">Delete</button></span></div>`).join("")}</div>`);
+  content.querySelectorAll("[data-edit-cert]").forEach(b=>b.onclick=()=>{const c=data.certificates.find(v=>v.id===Number(b.dataset.editCert));const title=prompt("Certificate name:",c.title);if(title===null)return;const issuer=prompt("Issuing organisation:",c.issuer);if(issuer===null)return;const date=prompt("Date:",c.date);if(date===null)return;const url=prompt("Certificate link:",c.url||"");if(url===null)return;Object.assign(c,{title,issuer,date,url});save();renderAdmin("certificates")});
+  content.querySelectorAll("[data-del-cert]").forEach(b=>b.onclick=()=>{data.certificates=data.certificates.filter(x=>x.id!==Number(b.dataset.delCert));save();renderAdmin("certificates")});
+ }else if(tab==="profile"){
+  content.innerHTML=formShell("Your introduction and contact details",area("Hero introduction","heroIntro",data.profile.heroIntro)+area("About me","aboutText",data.profile.aboutText)+field("Email address","email",data.profile.email,"email")+field("LinkedIn profile URL","linkedin",data.profile.linkedin,"url")+field("WhatsApp number with country code (digits only)","whatsapp",data.profile.whatsapp)+field("CV link (optional)","cvUrl",data.profile.cvUrl,"url",true),"Save profile");
+  document.getElementById("editForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);for(const k of ["heroIntro","aboutText","email","linkedin","whatsapp","cvUrl"])data.profile[k]=f.get(k).trim();save();renderAdmin("profile");status("Profile and contact details saved.")};
+  document.getElementById("resetForm").onclick=()=>renderAdmin("profile");
+ }else if(tab==="cv"){
+  content.innerHTML=formShell("CV presentation",field("Section heading","cvHeading",data.profile.cvHeading||"Professional background.")+area("Description","cvDescription",data.profile.cvDescription||"An overview of my professional experience, education and skills.")+field("CV link","cvUrl",data.profile.cvUrl,"url",true),"Save CV section");
+  document.getElementById("editForm").onsubmit=e=>{e.preventDefault();data.profile.cvUrl=new FormData(e.target).get("cvUrl").trim();save();renderAdmin("cv");status("CV link saved.")};
+  document.getElementById("resetForm").onclick=()=>renderAdmin("cv");
+ }
+}
+function status(msg){const s=document.getElementById("formStatus");if(s)s.textContent=msg}
+
+// Light/dark mode preference (stored locally on this browser).
+(function(){
+ const button=document.getElementById("themeToggle");
+ if(!button)return;
+ const applyTheme=(mode)=>{
+  const dark=mode==="dark";
+  document.body.classList.toggle("dark-mode",dark);
+  button.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+  button.innerHTML=dark?'<span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span>':'<span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>';
+ };
+ let saved="light";
+ try{saved=localStorage.getItem("divinePortfolioTheme")||"light"}catch(e){}
+ applyTheme(saved);
+ button.addEventListener("click",()=>{
+  const next=document.body.classList.contains("dark-mode")?"light":"dark";
+  applyTheme(next);
+  try{localStorage.setItem("divinePortfolioTheme",next)}catch(e){}
+ });
+})();
+
+</script>
+</body></html>
